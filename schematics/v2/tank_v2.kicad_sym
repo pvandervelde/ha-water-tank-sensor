@@ -197,7 +197,7 @@
   (property "Value" "+3V3" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-  (property "Description" "Power symbol "+3V3"" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Description" "Power symbol \"+3V3\"" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
   (symbol "+3V3_0_1"
     (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0.254) (type default)) (fill (type none)))
     (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default)) (fill (type none)))
@@ -298,7 +298,7 @@
     (pin passive line (at 0 -12.7 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "A12" (effects (font (size 1.27 1.27)))))
     (pin passive line (at 0 -12.7 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "B1" (effects (font (size 1.27 1.27)))))
     (pin passive line (at 0 -12.7 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "B12" (effects (font (size 1.27 1.27)))))
-    (pin passive line (at -5.08 -12.7 90) (length 2.54) (name "SHIELD" (effects (font (size 1.27 1.27)))) (number "S1" (effects (font (size 1.27 1.27))))))
+    (pin passive line (at -5.08 -12.7 90) (length 2.54) (name "SHIELD" (effects (font (size 1.27 1.27)))) (number "SH" (effects (font (size 1.27 1.27))))))
 )
 (symbol "USBLC6-2SC6"   (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
   (property "Reference" "U" (at 2.54 8.89 0) (effects (font (size 1.27 1.27))))
