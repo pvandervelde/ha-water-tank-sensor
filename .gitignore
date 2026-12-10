@@ -13,13 +13,23 @@ Cargo.lock
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
 
-# Kicad files
-schematics/~*.kicad_sch.lck
-schematics/*-backups/
-schematics/#auto_saved_files#
-schematics/_autosave-tank-sensor.kicad_sch
+# KiCad: lock files, backups, autosaves, caches and per-user project state
+schematics/**/~*.lck
+schematics/**/*-backups/
+schematics/**/#auto_saved_files#
+schematics/**/_autosave-*
+schematics/**/fp-info-cache
+schematics/**/*.kicad_prl
+
+# Freerouting / DSN round-trip intermediates
+schematics/**/*.dsn
+schematics/**/*.ses
+schematics/**/*.rules
 
 # Ignore the AI rules for now
 .clinerules
 .cursor/rules/
 .windsurfrules
+
+# Ignore the LLM temporary files
+.llm/
