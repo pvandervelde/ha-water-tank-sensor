@@ -35,7 +35,8 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 |---|---|
 | `netlist.py` | `show` lists the components and nets of a netlist; `diff` compares the connectivity of two netlists and ignores net names and ordering. Use it to prove that an edit didn't change connectivity. |
 | `pincheck.py` | Checks that every footprint in a schematic exists and that the symbol pin numbers match the footprint pad numbers. `--pins U1,U2` prints the full pin/pad table. |
-| `make_sw3_footprint.py` | Generates the SW3 toggle-switch footprint from the datasheet dimensions. |
+| `make_sw3_footprint.py` | Generates the SW3 toggle-switch footprint from the datasheet dimensions. Run `kicad-cli fp upgrade tank_v2.pretty` afterwards so the file is in the same format as the committed one. |
+| `snap_schematic.py` | Moves a generated, one-item-per-line schematic onto KiCad's 1.27 mm grid (already done for v2; kept so the step can be repeated). |
 | `set_fields.py` | Sets symbol fields such as `LCSC` and `MPN` from a CSV (`schematics/v2/lcsc-parts.csv`). Refuses to overwrite an existing value unless you pass `--force`. |
 | `jlc_lookup.py` | Searches the JLCPCB parts library and shows Basic/Extended status and live stock. Runs on the host; needs network access. |
 | `make_bom.py` | Builds the annotated BOM (with live stock) or the JLC upload BOM from a kicad-cli BOM export. |

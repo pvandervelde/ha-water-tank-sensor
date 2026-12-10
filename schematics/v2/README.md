@@ -8,11 +8,18 @@ stays on a header.
 
 | File | What it is |
 |---|---|
-| `tank-sensor-v2.kicad_sch` | Schematic (A3, single sheet, six blocks A–F) |
-| `tank-sensor-v2.kicad_pro` | Minimal project file; KiCad fills in defaults on first open |
+| `tank-sensor-v2.kicad_sch` | Schematic (A3, single sheet, six blocks A–F), KiCad 10 format |
+| `tank-sensor-v2.kicad_pro` | Project file |
 | `tank_v2.kicad_sym` + `sym-lib-table` | Project symbol library for the new parts |
-| `BOM-JLCPCB.csv` | Grouped BOM with LCSC numbers where they were checked |
+| `tank_v2.pretty/` + `fp-lib-table` | Project footprints: SW3 toggle switch and the ESP32-C6-WROOM-1 module (see its README for sources) |
+| `3dmodels/` | 3D models not in the KiCad library, stored as compressed STEP (`.stpZ`) |
+| `lcsc-parts.csv` | LCSC/MPN choices, applied to the schematic with `tools/pcb/set_fields.py` |
+| `BOM-JLCPCB.csv` | Grouped BOM with LCSC numbers, JLC Basic/Extended status and stock |
+| `reports/` | ERC report and the SW3 footprint vs. datasheet comparison |
 | `preview.png` | Rendered preview of the sheet |
+
+The tools for checking and building this project are in `tools/pcb/`. They run in a
+container, so you only need podman or docker (see `tools/pcb/README.md`).
 
 ## Power switching and wiring
 
@@ -88,21 +95,21 @@ Either way, seal the cable jacket in its gland so water can't wick along the cab
 - Energy estimate: about 0.86 Wh/day. The board itself uses only about 0.013 Wh/day while asleep.
   The SDLA12TA charger's quoted 1.8 mA idle (about 0.54 Wh/day) is now the biggest single load.
 
-## Not yet checked
+## Validation status (2026-12-10)
 
-- **ERC has not been run in KiCad.** Connectivity was checked by rebuilding the netlist from the file
-  (72 parts, 34 nets, 0 mismatches), but please run ERC on your side.
-- **SW3 footprint** (`TBD:MT-0-202_DPDT_PC_pin`) still has to be drawn from the Yuen Fung
-  MT-0-202 datasheet (JLC C1788494). The same style of switch also comes in panel-mount form, if
-  you'd rather mount it in the enclosure wall with a sealing boot.
-- **Footprint names to confirm:**
-  - `PCM_Espressif:ESP32-C6-WROOM-1` (Espressif library)
-  - `Package_TO_SOT_SMD:SOT-583-8` (U1)
-  - `Inductor_SMD:L_Taiyo-Yuden_NR-40xx` (L1, L2)
-  - `Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A` (SW1, SW2)
-  - `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` (J5)
-- **LCSC numbers:** checked Dec 2026 for the module, U1–U3, U5, J5, Q1–Q3, D1–D3, F1 and F2.
-  Pick the passives, inductors, buttons and terminal blocks in the JLC BOM tool.
+- **ERC:** 0 errors, 0 warnings in KiCad 10.0.8 (`reports/erc.json`). The sheet was moved
+  onto the 1.27 mm grid and upgraded to the KiCad 10 format; a netlist diff confirmed
+  that connectivity didn't change (72 parts, 34 connected nets).
+- **Footprints:** all assigned footprints exist, and every symbol's pin numbers match its
+  footprint's pads (`tools/pcb/pincheck.py`). The USB-C shield pin was renumbered `SH` to
+  match the HRO footprint.
+- **SW3:** footprint drawn from the Yuen Fung MT-0-202 drawing. It's a panel-mount style
+  switch: board-mounted, the lever stands about 32 mm above the board. Check the ON/OFF
+  silkscreen with a meter, since it assumes the lever tilts away from the contact it makes.
+- **LCSC numbers:** every part has one. Watch the stock of R14 (130 Ω 0.1 %, only a few
+  dozen left) and SW3.
+- **Still to tidy in the editor:** some reference/value texts overlap labels
+  (select all → Autoplace Fields).
 
 ## Layout notes for the PCB stage
 

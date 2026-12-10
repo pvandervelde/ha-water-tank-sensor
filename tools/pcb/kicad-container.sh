@@ -52,4 +52,9 @@ else
 fi
 
 if [[ $# -eq 0 ]]; then set -- bash; fi
-exec "$engine" "${args[@]}" "$tag" sh -c 'mkdir -p "$HOME" && exec "$@"' sh "$@"
+# Fresh $HOME per run: seed KiCad's global library tables so the standard
+# symbol/footprint libraries resolve (otherwise ERC/DRC report missing libraries).
+setup='cfg="$HOME/.config/kicad/10.0" && mkdir -p "$cfg" &&
+for t in sym-lib-table fp-lib-table; do cp /usr/share/kicad/template/$t "$cfg/$t"; done &&
+exec "$@"'
+exec "$engine" "${args[@]}" "$tag" sh -c "$setup" sh "$@"
