@@ -1,0 +1,65 @@
+# PCB tools
+
+Scripts for checking and building the KiCad projects in `schematics/`. Everything runs
+in a container, so the only thing you need on your machine is **podman** or **docker**.
+
+## The toolchain container
+
+`kicad-container.sh` runs any command in an image built from
+`.devcontainer/hardware/Dockerfile`:
+
+- the official `kicad/kicad:10.0.8-full` image: `kicad-cli`, the `pcbnew` Python module,
+  and the KiCad symbol, footprint and 3D libraries
+- Freerouting 2.6.0 on OpenJDK 25, as the `freerouting` command (headless, analytics off)
+
+```sh
+tools/pcb/kicad-container.sh kicad-cli version
+tools/pcb/kicad-container.sh                      # interactive shell
+```
+
+The repository is mounted at `/work`, and commands run in the directory you call the
+script from. The first run builds the image, which takes a few minutes and about 6 GB of
+disk. The image is rebuilt automatically when the Dockerfile changes. Podman is used if
+both engines are installed; set `CONTAINER_ENGINE=docker` to override.
+
+In VS Code you can instead use **Dev Containers: Reopen in Container** and pick
+*Hardware (KiCad + Freerouting)*. The devcontainer config is set up for rootless podman;
+remove the `runArgs` line when using Docker.
+
+The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example the
+`org.kicad.KiCad` flatpak) to view and edit the files.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `netlist.py` | `show` lists the components and nets of a netlist; `diff` compares the connectivity of two netlists and ignores net names and ordering. Use it to prove that an edit didn't change connectivity. |
+| `pincheck.py` | Checks that every footprint in a schematic exists and that the symbol pin numbers match the footprint pad numbers. `--pins U1,U2` prints the full pin/pad table. |
+| `make_sw3_footprint.py` | Generates the SW3 toggle-switch footprint from the datasheet dimensions. |
+| `set_fields.py` | Sets symbol fields such as `LCSC` and `MPN` from a CSV (`schematics/v2/lcsc-parts.csv`). Refuses to overwrite an existing value unless you pass `--force`. |
+| `jlc_lookup.py` | Searches the JLCPCB parts library and shows Basic/Extended status and live stock. Runs on the host; needs network access. |
+| `make_bom.py` | Builds the annotated BOM (with live stock) or the JLC upload BOM from a kicad-cli BOM export. |
+
+## Common commands
+
+Run these from `schematics/v2`, through the container:
+
+```sh
+K=../../tools/pcb/kicad-container.sh
+
+# ERC
+$K kicad-cli sch erc --severity-all --format json -o reports/erc.json tank-sensor-v2.kicad_sch
+
+# Netlist, then check that an edit didn't change connectivity
+$K kicad-cli sch export netlist -o /tmp/after.net tank-sensor-v2.kicad_sch
+$K python3 ../../tools/pcb/netlist.py diff before.net after.net
+
+# Footprint and pin check
+$K python3 ../../tools/pcb/pincheck.py tank-sensor-v2.kicad_sch \
+    /usr/share/kicad/footprints tank_v2=tank_v2.pretty
+
+# Annotated BOM with live JLC stock (the lookup runs on the host)
+$K kicad-cli sch export bom --fields 'Reference,Value,Footprint,LCSC,MPN,Description,${DNP}' \
+    --group-by '' -o parts.csv tank-sensor-v2.kicad_sch
+python3 ../../tools/pcb/make_bom.py parts.csv notes BOM-JLCPCB.csv
+```

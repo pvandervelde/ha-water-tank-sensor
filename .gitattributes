@@ -1,0 +1,6 @@
+# 3D models are binary (stpZ = gzip-compressed STEP, which KiCad reads directly).
+# They are small enough after compression that Git LFS isn't needed.
+*.stpZ binary
+*.step binary
+*.STEP binary
+*.wrl  binary
