@@ -6,6 +6,10 @@
 // z = 0 is the underside of the plate (6 mm above the box floor).
 // Measurements: enclosure.md. Print flat, this way up, no supports. PETG or ASA, not PLA.
 
+/* [Printer] */
+fit = 0.1;                  // added to the diameter of every screw hole; 0 for a printer that needs none.
+                            // Not applied elsewhere: the wall and battery gaps are 1 mm or more
+
 /* [Box] */
 box = [144, 223];
 margin = 2;                 // gap to the wall, all round
@@ -40,15 +44,16 @@ strap = [22, 4];            // slots for a 20 mm hook-and-loop strap over the ba
 
 /* [Charger SDLA12TA] */
 chg = [46, 20];
-chg_gap = 0.5;
 chg_y = -86;
 chg_lift = 4;               // clearance under the board
-chg_lip = 3;
-chg_holes = [];             // e.g. [[-20,-7],[20,7]]: screw posts, from the charger's centre
-chg_hole_d = 2.2;
+chg_inset = 2;              // its 2 mm holes are this far from both edges at each corner
+chg_holes = [for (sx = [-1, 1], sy = [-1, 1]) [sx * (chg[0] / 2 - chg_inset), sy * (chg[1] / 2 - chg_inset)]];
+chg_hole_d = 1.7;           // M2 cuts its own thread
 
 /* [Preview] */
 show_parts = false;         // ghost board, battery and charger; never in the STL
+test = false;               // true: thin flat plate for checking hole positions
+test_t = 1.2;
 
 $fn = 48;
 e = 0.01;
@@ -70,7 +75,7 @@ module outline() difference() {
 
 module openings() {
     for (sx = [-1, 1], sy = [-1, 1], y = long_boss[1])
-        translate([sx * long_boss[0], sy * y]) circle(d = screw_d);
+        translate([sx * long_boss[0], sy * y]) circle(d = screw_d + fit);
     translate([0, bat_y]) square([bat[0] + 2 * bat_gap, bat[1] + 2 * bat_gap], center = true);
     // battery strap
     for (s = [-1, 1])
@@ -79,7 +84,7 @@ module openings() {
     translate(pcb_xy([44, 6])) square([32, 12], center = true);
     // zip ties: over the charger, and for cables either side of the battery
     for (x = [-15, 15], s = [-1, 1])
-        translate([x, chg_y + s * (chg[1] / 2 + chg_gap + 2)]) slot([3.5, 2]);
+        translate([x, chg_y + s * (chg[1] / 2 + 2.5)]) slot([3.5, 2]);
     for (sx = [-1, 1], x = [56, 63]) translate([sx * x, bat_y]) slot([2, 4]);
 }
 
@@ -91,27 +96,31 @@ module post(h, d, hole) difference() {
 module plate() {
     difference() {
         linear_extrude(t) difference() { outline(); openings(); }
-        for (p = pcb_holes) translate(concat(pcb_xy(p), [-e])) cylinder(h = t + 1, d = standoff_hole);
-        for (p = chg_holes) translate([p[0], chg_y + p[1], -e]) cylinder(h = t + 1, d = chg_hole_d);
+        for (p = pcb_holes) translate(concat(pcb_xy(p), [-e])) cylinder(h = t + 1, d = standoff_hole + fit);
+        for (p = chg_holes) translate([p[0], chg_y + p[1], -e]) cylinder(h = t + 1, d = chg_hole_d + fit);
     }
     translate([0, 0, t - e]) {
-        for (p = pcb_holes) translate(pcb_xy(p)) post(standoff_h + e, standoff_d, standoff_hole);
+        for (p = pcb_holes) translate(pcb_xy(p)) post(standoff_h + e, standoff_d, standoff_hole + fit);
         for (x = rest_x) translate(pcb_xy([x, 80])) cylinder(h = standoff_h + e, d = 4);
         // battery collar
         translate([0, bat_y, 0]) linear_extrude(collar_h) difference() {
             square([bat[0] + 2 * (bat_gap + collar_w), bat[1] + 2 * (bat_gap + collar_w)], center = true);
             square([bat[0] + 2 * bat_gap, bat[1] + 2 * bat_gap], center = true);
         }
-        // charger: a corner ledge with a lip at each corner
-        translate([0, chg_y, 0]) {
-            in = [chg[0] + 2 * chg_gap, chg[1] + 2 * chg_gap];
-            for (sx = [-1, 1], sy = [-1, 1]) scale([sx, sy, 1]) difference() {
-                translate([in[0] / 2 - 2.5, in[1] / 2 - 2.5, 0]) cube([4.5, 4.5, chg_lift + chg_lip]);
-                translate([0, 0, chg_lift]) cube([in[0] / 2, in[1] / 2, chg_lip + 1]);
-            }
-            for (p = chg_holes) translate(p) post(chg_lift, 5, chg_hole_d);
+        // charger: a screw post under each corner hole, tapered to stay clear of its solder joints
+        for (p = chg_holes) translate([p[0], chg_y + p[1], 0]) difference() {
+            cylinder(h = chg_lift + e, d1 = 6, d2 = 4);
+            translate([0, 0, -t]) cylinder(h = chg_lift + t + 1, d = chg_hole_d + fit);
         }
     }
+}
+
+// Thin and flat, for checking hole positions against the box, the charger and the battery.
+module test_plate() linear_extrude(test_t) difference() {
+    outline();
+    openings();
+    for (p = pcb_holes) translate(pcb_xy(p)) circle(d = standoff_hole + fit);
+    for (p = chg_holes) translate([p[0], chg_y + p[1]]) circle(d = chg_hole_d + fit);
 }
 
 module ghosts() {
@@ -120,5 +129,5 @@ module ghosts() {
     color("orange") translate([-chg[0] / 2, chg_y - chg[1] / 2, t + chg_lift]) cube([chg[0], chg[1], 1.6]);
 }
 
-color("lightgrey") plate();
+color("lightgrey") if (test) test_plate(); else plate();
 if (show_parts) ghosts();

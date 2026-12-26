@@ -4,8 +4,10 @@
 set -euo pipefail
 openscad --export-format binstl -o plate.stl plate.scad 2>&1 | grep -Ei "warn|error|simple|volumes" || true
 mkdir -p mockup
+# Thin flat version for checking hole positions (not committed)
+openscad --export-format binstl -D test=true -o mockup/plate-test.stl plate.scad 2>&1 | grep -Ei "warn|error|simple|volumes" || true
 xvfb-run -a openscad --render -D show_parts=false --imgsize 1100,1500 --viewall --autocenter \
     --projection o --camera 0,0,0,0,0,0,700 -o mockup/plate-top.png plate.scad 2>/dev/null
 xvfb-run -a openscad -D show_parts=true --imgsize 1400,1300 --viewall --autocenter \
     --camera 0,0,0,50,0,25,700 -o mockup/plate-assembly.png plate.scad 2>/dev/null
-ls -la plate.stl mockup/plate-*.png
+ls -la plate.stl mockup/plate-test.stl mockup/plate-*.png

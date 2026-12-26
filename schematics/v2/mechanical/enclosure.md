@@ -19,7 +19,7 @@ The box is symmetric about both centre lines.
 | Inside depth | base 64 + lid 14 = 78 from the floor to the inside of the lid |
 | Cable openings | two, Ø19, in the cable wall at x = ±40 |
 | Battery | 98 × 43 × 52 (L × W × H), spade terminals on top |
-| Charger (SDLA12TA) | 46 × 20 |
+| Charger (SDLA12TA) | 46 × 20; Ø2 hole in each corner, 2 from both edges (42 × 16 pattern) |
 
 ## Layout
 
@@ -34,8 +34,8 @@ A 3D-printed plate (`plate.scad`, `plate.stl`) sits on the bosses and holds ever
 - **Battery:** stands on the box floor in the middle opening (100 × 45 mm), held by a 15 mm
   collar. Slots take a 20 mm hook-and-loop strap over the top. Use it: the opening stops the
   battery sliding, but when the box hangs on a wall only a strap stops it tipping out.
-- **Charger:** clips between four corner posts by the cable wall, held with two zip ties. Its
-  mounting holes aren't documented; measure them and fill in `chg_holes` to get screw posts.
+- **Charger:** on four 4 mm screw posts by the cable wall. The two zip-tie slots beside it are
+  for its cables.
 - **SW3:** in a wall of the box, wired to J8 on the PCB.
 
 `enclosure-plan.svg` (from `tools/pcb/enclosure_plan.py`) shows the same layout.
@@ -46,12 +46,17 @@ A 3D-printed plate (`plate.scad`, `plate.stl`) sits on the bosses and holds ever
   probably not grip; a 3.5 mm self-tapping screw should.
 - **PCB to plate:** M3 × 8, cutting its own thread in the 2.7 mm holes. For M3 heat-set inserts
   set `standoff_hole = 4.0`.
+- **Charger to plate:** M2 × 6, cutting its own thread in the 1.7 mm holes.
 
 **Heights above the box floor:** plate 6–9 mm, PCB top 16.6 mm, terminal blocks about 31 mm,
 battery 52 mm plus terminals and wires (about 65 mm). The lid is at 78 mm.
 
 **Printing:** as oriented, no supports, in PETG or ASA (PLA softens in a sun-heated box). It
-needs a bed of at least 219 mm in one direction.
+needs a bed of at least 219 mm in one direction. Screw holes are modelled 0.1 mm larger than the
+sizes above (`fit` in `plate.scad`) to suit the printer used here, a Bambu Lab X1C.
+
+**Test print:** `build_plate.sh` also writes `mockup/plate-test.stl`, a 1.2 mm flat plate with the
+same outline, openings and holes, for checking positions before printing the real one.
 
 A 19 mm opening suits an M20 or PG13.5 cable gland directly. An M12 panel socket usually has a
 PG9 or M16 thread, so it needs a reducer or a socket with a larger thread.
