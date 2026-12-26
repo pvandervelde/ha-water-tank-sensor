@@ -8764,7 +8764,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal"
+		(property "Footprint" "tank_v2:TerminalBlock_DB128V-5.08_1x04_P5.08mm_Horizontal"
 			(at 110.49 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -8873,7 +8873,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal"
+		(property "Footprint" "tank_v2:TerminalBlock_DB128V-5.08_1x04_P5.08mm_Horizontal"
 			(at 50.8 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9266,7 +9266,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "tank_v2:TerminalBlock_DB128V-5.08_1x02_P5.08mm_Horizontal"
 			(at 384.81 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -9473,7 +9473,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "tank_v2:TerminalBlock_DB128V-5.08_1x02_P5.08mm_Horizontal"
 			(at 27.94 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -10154,7 +10154,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "tank_v2:TerminalBlock_DB128V-5.08_1x02_P5.08mm_Horizontal"
 			(at 27.94 40.64 0)
 			(hide yes)
 			(show_name no)
