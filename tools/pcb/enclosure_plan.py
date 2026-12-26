@@ -15,6 +15,9 @@ LONG_BOSS_Y = (30.75, 55.75, 80.75)  # per half: middle at half/2, 25 mm pitch
 SHORT_BOSS_X = (-35.0, 0.0, 35.0)
 MID_POST = dict(depth=10.0, width=14.0, fillet=2.0)
 CORNER = dict(x=20.0, y=10.0)      # along the short wall, along the long wall
+CABLE_HOLES_X = (-40.0, 40.0)      # in the cable wall, 19 mm diameter
+CABLE_HOLE_D = 19.0
+GLAND_NUT = dict(w=28.0, depth=12.0)  # rough M20 gland locknut inside the wall
 
 # Proposal (to confirm with the mock-up)
 BOARD = dict(x0=-68.0, x1=68.0, y0=14.0, y1=96.0)
@@ -55,6 +58,13 @@ def main(out):
              f'PCB {BOARD["x1"]-BOARD["x0"]:.0f} x {BOARD["y1"]-BOARD["y0"]:.0f}</text>')
     s.append(f'<text x="{tx(0)}" y="{ty(BOARD["y1"])+5}" font-size="3" text-anchor="middle">antenna edge</text>')
     s.append(f'<text x="{tx(0)}" y="{ty(BOARD["y0"])-2}" font-size="3" text-anchor="middle">terminal blocks</text>')
+    for x in CABLE_HOLES_X:
+        rect(dict(x0=x - GLAND_NUT['w'] / 2, x1=x + GLAND_NUT['w'] / 2, y0=-hy, y1=-hy + GLAND_NUT['depth']),
+             '#eee', '#999')
+        s.append(f'<line x1="{tx(x - CABLE_HOLE_D / 2)}" y1="{ty(-hy)}" x2="{tx(x + CABLE_HOLE_D / 2)}" '
+                 f'y2="{ty(-hy)}" stroke="#c00" stroke-width="1.2"/>')
+        s.append(f'<text x="{tx(x)}" y="{ty(-hy + GLAND_NUT["depth"]) - 1}" font-size="3" '
+                 f'text-anchor="middle">gland/M12</text>')
     rect(BATTERY, '#d9e4f5', '#33558a')
     rect(CHARGER, '#f5e2c8', '#8a5a1f')
 
