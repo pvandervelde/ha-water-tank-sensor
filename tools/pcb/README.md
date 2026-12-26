@@ -39,6 +39,7 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 | `snap_schematic.py` | Moves a generated, one-item-per-line schematic onto KiCad's 1.27 mm grid (already done for v2; kept so the step can be repeated). |
 | `set_fields.py` | Sets symbol fields such as `LCSC` and `MPN` from a CSV (`schematics/v2/lcsc-parts.csv`). Refuses to overwrite an existing value unless you pass `--force`. |
 | `jlc_lookup.py` | Searches the JLCPCB parts library and shows Basic/Extended status and live stock. Runs on the host; needs network access. |
+| `enclosure_plan.py` | Draws the enclosure floor plan (bosses, screw posts, PCB, battery, charger) as an SVG, from the measurements in `schematics/v2/mechanical/enclosure.md`. |
 | `make_bom.py` | Builds the annotated BOM (with live stock) or the JLC upload BOM from a kicad-cli BOM export. |
 
 ## Common commands
