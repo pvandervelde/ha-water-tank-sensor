@@ -40,6 +40,9 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 | `set_fields.py` | Sets symbol fields such as `LCSC` and `MPN` from a CSV (`schematics/v2/lcsc-parts.csv`). Refuses to overwrite an existing value unless you pass `--force`. |
 | `jlc_lookup.py` | Searches the JLCPCB parts library and shows Basic/Extended status and live stock. Runs on the host; needs network access. |
 | `enclosure_plan.py` | Draws the enclosure floor plan (bosses, screw posts, PCB, battery, charger) as an SVG, from the measurements in `schematics/v2/mechanical/enclosure.md`. |
+| `build_board.py` | Builds the unrouted board from the schematic netlist: outline, mounting holes, BME280 slot, antenna keep-out, net classes and design rules, footprints with their placement (the `PLACEMENT` table), connector labels and reference text. Refuses to overwrite a board that already has tracks unless you pass `--force`. |
+| `render_board.sh` | Renders a board to a 2D placement SVG and a 3D top view PNG. |
+| `drc_summary.py` | Summarises a `kicad-cli pcb drc --format json` report by type. |
 | `make_bom.py` | Builds the annotated BOM (with live stock) or the JLC upload BOM from a kicad-cli BOM export. |
 
 ## Common commands
@@ -64,4 +67,17 @@ $K python3 ../../tools/pcb/pincheck.py tank-sensor-v2.kicad_sch \
 $K kicad-cli sch export bom --fields 'Reference,Value,Footprint,LCSC,MPN,Description,${DNP}' \
     --group-by '' -o parts.csv tank-sensor-v2.kicad_sch
 python3 ../../tools/pcb/make_bom.py parts.csv notes BOM-JLCPCB.csv
+
+# Board: build, check, render, mock-up files
+$K python3 ../../tools/pcb/build_board.py tank-sensor-v2.kicad_sch tank-sensor-v2.kicad_pcb
+$K kicad-cli pcb drc --severity-all --schematic-parity --format json -o /tmp/drc.json tank-sensor-v2.kicad_pcb
+$K python3 ../../tools/pcb/drc_summary.py /tmp/drc.json
+$K ../../tools/pcb/render_board.sh tank-sensor-v2.kicad_pcb renders
+$K kicad-cli pcb export step --subst-models --force -o mechanical/mockup/tank-sensor-v2.step tank-sensor-v2.kicad_pcb
+$K kicad-cli pcb export pdf --mode-single --layers Edge.Cuts,F.Fab,F.Courtyard,F.Silkscreen,User.Drawings \
+    --black-and-white -o mechanical/mockup/outline-1to1.pdf tank-sensor-v2.kicad_pcb
 ```
+
+**Custom DRC rules** are in `schematics/v2/tank-sensor-v2.kicad_dru`. Every value needs a unit
+(`0.15mm`, not `0.15`): kicad-cli silently ignores a rules file it can't parse, so check that
+a change shows up in the DRC report.

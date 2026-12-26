@@ -10,6 +10,9 @@ stays on a header.
 |---|---|
 | `tank-sensor-v2.kicad_sch` | Schematic (A3, single sheet, six blocks A–F), KiCad 10 format |
 | `tank-sensor-v2.kicad_pro` | Project file |
+| `tank-sensor-v2.kicad_pcb` | Board, 136 × 82 mm, 2 layers. Placed, not yet routed. Built by `tools/pcb/build_board.py` |
+| `tank-sensor-v2.kicad_dru` | Custom DRC rule: 0.15 mm between the fine-pitch pads of U1 and U3 |
+| `mechanical/` | Enclosure measurements, floor plan, and (generated, not committed) mock-up STEP and 1:1 PDF |
 | `tank_v2.kicad_sym` + `sym-lib-table` | Project symbol library for the new parts |
 | `tank_v2.pretty/` + `fp-lib-table` | Project footprints: SW3 toggle switch (not used on this board) and the ESP32-C6-WROOM-1 module (see its README for sources) |
 | `3dmodels/` | 3D models not in the KiCad library, stored as compressed STEP (`.stpZ`) |

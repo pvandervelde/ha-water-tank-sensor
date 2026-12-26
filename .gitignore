@@ -26,6 +26,9 @@ schematics/**/*.dsn
 schematics/**/*.ses
 schematics/**/*.rules
 
+# Generated mock-up files (STEP + 1:1 PDF; rebuild with the commands in tools/pcb/README.md)
+schematics/**/mechanical/mockup/
+
 # Ignore the AI rules for now
 .clinerules
 .cursor/rules/
