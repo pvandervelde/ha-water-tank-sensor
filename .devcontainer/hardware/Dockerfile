@@ -8,11 +8,13 @@ FROM docker.io/kicad/kicad:10.0.8-full@sha256:59ed20325831221e480f11cd3a198be4aa
 
 USER root
 
+# OpenSCAD builds the enclosure plate (xvfb/xauth let it render previews headless).
 # Freerouting 2.6 is built for Java 25. git/git-lfs/make are for working in the devcontainer.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         openjdk-25-jre-headless \
         ca-certificates curl git git-lfs make \
+        openscad xvfb xauth \
     && rm -rf /var/lib/apt/lists/*
 
 # The release only publishes checksums for the CLI archives, not for the jar, so the

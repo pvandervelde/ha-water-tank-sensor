@@ -19,11 +19,12 @@ CABLE_HOLES_X = (-40.0, 40.0)      # in the cable wall, 19 mm diameter
 CABLE_HOLE_D = 19.0
 GLAND_NUT = dict(w=28.0, depth=12.0)  # rough M20 gland locknut inside the wall
 
-# Proposal (to confirm with the mock-up)
-BOARD = dict(x0=-68.0, x1=68.0, y0=14.0, y1=96.0)
-HOLES = [(sx * (IN_W / 2 - BOSS_WALL), y) for sx in (-1, 1) for y in (LONG_BOSS_Y[0], LONG_BOSS_Y[2])]
-BATTERY = dict(x0=-60.0, x1=38.0, y0=-60.0, y1=-17.0, label='battery 98 x 43')
-CHARGER = dict(x0=40.0, x1=60.0, y0=-60.0, y1=-14.0, label='SDLA12TA')
+# Matches plate.scad
+BOARD = dict(x0=-50.0, x1=50.0, y0=16.0, y1=98.0)
+HOLES = [(sx * (IN_W / 2 - BOSS_WALL), sy * y) for sx in (-1, 1) for sy in (-1, 1)
+         for y in (LONG_BOSS_Y[0], LONG_BOSS_Y[2])]  # plate screws
+BATTERY = dict(x0=-49.0, x1=49.0, y0=-65.0, y1=-22.0, label='battery 98 x 43')
+CHARGER = dict(x0=-23.0, x1=23.0, y0=-96.0, y1=-76.0, label='SDLA12TA')
 
 
 def main(out):
@@ -76,8 +77,7 @@ def main(out):
                  f'stroke="#333" stroke-width="0.4"/>')
     s.append(f'<text x="{tx(0)}" y="{ty(-hy)+7}" font-size="3.5" text-anchor="middle">cable wall (bottom)</text>')
     s.append(f'<text x="{tx(0)}" y="{ty(hy)-3}" font-size="3.5" text-anchor="middle">'
-             f'inside {IN_W:.0f} x {IN_L:.0f} mm; filled bosses = PCB holes '
-             f'{HOLES[2][0]-HOLES[0][0]:.0f} x {HOLES[1][1]-HOLES[0][1]:.0f} mm</text>')
+             f'inside {IN_W:.0f} x {IN_L:.0f} mm; filled bosses = plate screws</text>')
     s.append('</svg>')
     open(out, 'w').write('\n'.join(s))
 
