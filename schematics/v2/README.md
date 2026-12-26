@@ -11,7 +11,7 @@ stays on a header.
 | `tank-sensor-v2.kicad_sch` | Schematic (A3, single sheet, six blocks A–F), KiCad 10 format |
 | `tank-sensor-v2.kicad_pro` | Project file |
 | `tank_v2.kicad_sym` + `sym-lib-table` | Project symbol library for the new parts |
-| `tank_v2.pretty/` + `fp-lib-table` | Project footprints: SW3 toggle switch and the ESP32-C6-WROOM-1 module (see its README for sources) |
+| `tank_v2.pretty/` + `fp-lib-table` | Project footprints: SW3 toggle switch (not used on this board) and the ESP32-C6-WROOM-1 module (see its README for sources) |
 | `3dmodels/` | 3D models not in the KiCad library, stored as compressed STEP (`.stpZ`) |
 | `lcsc-parts.csv` | LCSC/MPN choices, applied to the schematic with `tools/pcb/set_fields.py` |
 | `BOM-JLCPCB.csv` | Grouped BOM with LCSC numbers, JLC Basic/Extended status and stock |
@@ -25,6 +25,9 @@ container, so you only need podman or docker (see `tools/pcb/README.md`).
 
 - **SW3** is a 2-pole master switch. Pole A breaks the battery and pole B breaks the solar panel,
   so one flick isolates the whole system. It's off for wiring, first start-up and maintenance.
+  It's mounted in the enclosure wall (fit its waterproof boot) and wired to the 4-way terminal
+  block J8: lug 2 → J8.1, lug 1 → J8.2, lug 5 → J8.3, lug 4 → J8.4. Use at least 0.5 mm²
+  wire, because the battery current runs through it.
 - **The charger is wired through the board.** Its battery terminals go to J6 (the VBAT side of
   SW3/Q1), not straight to the battery. With SW3 off:
   - the battery is fully disconnected, and even the charger's ~1.8 mA idle stops
@@ -103,9 +106,10 @@ Either way, seal the cable jacket in its gland so water can't wick along the cab
 - **Footprints:** all assigned footprints exist, and every symbol's pin numbers match its
   footprint's pads (`tools/pcb/pincheck.py`). The USB-C shield pin was renumbered `SH` to
   match the HRO footprint.
-- **SW3:** footprint drawn from the Yuen Fung MT-0-202 drawing. It's a panel-mount style
-  switch: board-mounted, the lever stands about 32 mm above the board. Check the ON/OFF
-  silkscreen with a meter, since it assumes the lever tilts away from the contact it makes.
+- **SW3:** panel-mounted in the enclosure wall, so it's marked "not on board" and J8 takes its
+  wires. Its footprint (drawn from the Yuen Fung MT-0-202 drawing) stays in `tank_v2.pretty`
+  in case a later board mounts it directly. Check which lever position is ON with a meter
+  before wiring it.
 - **LCSC numbers:** every part has one. Watch the stock of R14 (130 Ω 0.1 %, only a few
   dozen left) and SW3.
 - **Still to tidy in the editor:** some reference/value texts overlap labels

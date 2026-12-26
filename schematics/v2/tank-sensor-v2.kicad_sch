@@ -5397,7 +5397,7 @@
 		)
 		(uuid "71fe6b32-87a1-405a-a177-c7e4e0dc437c")
 	)
-	(text "Panel -> SW3 pole B -> charger PV input.  Battery -> F1 -> SW3 pole A -> Q1 -> VBAT.\nThe charger's battery terminals go to J6 (VBAT side), not to the battery,\nso SW3 off isolates battery, panel, charger and board in one action.\nPV- passes straight through (never tied to GND), in case the charger\nswitches the panel's negative side."
+	(text "Panel -> SW3 pole B -> charger PV input.  Battery -> F1 -> SW3 pole A -> Q1 -> VBAT.\nThe charger's battery terminals go to J6 (VBAT side), not to the battery,\nso SW3 off isolates battery, panel, charger and board in one action.\nPV- passes straight through (never tied to GND), in case the charger\nswitches the panel's negative side.\nSW3 sits in the enclosure wall; J8 takes its four wires."
 		(exclude_from_sim no)
 		(at 25.4 77.47 0)
 		(effects
@@ -6537,6 +6537,76 @@
 			(type default)
 		)
 		(uuid "fd2ba383-f381-48dd-ace2-ca3e439138fd")
+	)
+	(label "BAT_FUSED"
+		(at 48.26 40.64 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "391cea54-3060-43a8-9e07-6045d8a491fd")
+	)
+	(label "BAT_ON"
+		(at 63.5 38.1 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1445583e-ee5d-4bbd-9b23-bce264c5ebcf")
+	)
+	(label "PV_IN"
+		(at 38.1 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "825cee24-18a6-453e-825f-f338dd44948b")
+	)
+	(label "BAT_FUSED"
+		(at 45.72 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1d7ca7c5-9b34-4c82-9cc0-9a7bcc9cebd8")
+	)
+	(label "BAT_ON"
+		(at 45.72 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "079595e2-664c-4182-967f-29d6381b0da4")
+	)
+	(label "PV_IN"
+		(at 45.72 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fd80860-945b-40c5-926e-483d0c2ba5dd")
+	)
+	(label "PV_SW"
+		(at 45.72 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bca44b1a-70eb-4463-8d4d-6b12e93b9ff2")
 	)
 	(label "VBAT"
 		(at 105.41 64.77 180)
@@ -8771,6 +8841,115 @@
 		)
 	)
 	(symbol
+		(lib_id "tank_v2:Conn_01x04")
+		(at 50.8 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "62ad6269-83f6-4add-a081-02f0df08c813")
+		(property "Reference" "J8"
+			(at 49.53 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW3 (panel)"
+			(at 53.34 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal"
+			(at 50.8 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Wires to the panel-mounted master switch SW3: 1 = pole A common (lug 2), 2 = pole A on (lug 1), 3 = pole B common (lug 5), 4 = pole B on (lug 4)"
+			(at 50.8 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2915641"
+			(at 50.8 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DORABO DB128V-5.08-4P-GN-S"
+			(at 50.8 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0fa740b7-49da-4e6c-8a61-842a954c9529")
+		)
+		(pin "2"
+			(uuid "f31c8c39-2b65-4712-b185-80d322ef6ea0")
+		)
+		(pin "3"
+			(uuid "a4f18745-eddd-4ca8-b20f-2fb443712e6d")
+		)
+		(pin "4"
+			(uuid "ba5da7a2-0b50-47c3-aa82-d2a09a76d3e1")
+		)
+		(instances
+			(project "tank-sensor-v2"
+				(path "/081e3ca4-0e60-4321-9c3f-a3951f6bac8e"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "tank_v2:C")
 		(at 69.85 236.22 0)
 		(unit 1)
@@ -9472,8 +9651,8 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
+		(on_board no)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "266ccd99-a846-4199-a4f3-1b96c1373030")
 		(property "Reference" "SW3"
@@ -9518,7 +9697,7 @@
 				)
 			)
 		)
-		(property "Description" "Master switch: pole A breaks the battery, pole B breaks the panel. Footprint from datasheet."
+		(property "Description" "Master switch, mounted in the enclosure wall (not on the PCB) and wired to J8. Pole A breaks the battery, pole B breaks the panel. Wire lug 2 -> J8.1, lug 1 -> J8.2, lug 5 -> J8.3, lug 4 -> J8.4."
 			(at 55.88 45.72 0)
 			(hide yes)
 			(show_name no)

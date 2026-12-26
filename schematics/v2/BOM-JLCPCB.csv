@@ -1,48 +1,49 @@
-Comment,Designator,Footprint,LCSC Part #,MPN,Qty,JLC type,Stock 2026-12-10,Notes
-10uF,"C1,C3",C_1206_3216Metric,C13585,Samsung CL31A106KBHNNNE (10uF 50V X5R 1206),2,Basic,3478660,25 V X5R/X7R 1206; 25 V X5R/X7R. Place at U1 VIN/GND
-100nF,"C2,C8,C9,C10,C12,C14",C_0603_1608Metric,C14663,Yageo CC0603KRX7R9BB104 (100nF 50V X7R 0603),6,Basic,36798094,"50 V rated; Bootstrap, >=16 V; At module 3V3 pin"
-22uF,"C4,C5",C_0805_2012Metric,C45783,Samsung CL21A226MAQNNNE (22uF 25V X5R 0805),2,Basic,4410137,10 V X5R/X7R
-22uF 25V,C6,C_1206_3216Metric,C12891,Samsung CL31A226KAHNNNE (22uF 25V X5R 1206),1,Basic,2974725,
-10uF 50V,C7,C_1206_3216Metric,C13585,Samsung CL31A106KBHNNNE (10uF 50V X5R 1206),1,Basic,3478660,
-33nF,C11,C_0603_1608Metric,C21117,Samsung CL10B333KB8NNNC (33nF 50V X7R 0603),1,Basic,810226,Soft start ~5 ms
-10uF,C13,C_0805_2012Metric,C15850,Samsung CL21A106KAYNNNE (10uF 25V X5R 0805),1,Basic,8944841,10 V. At module 3V3 pin
-1uF,C15,C_0603_1608Metric,C15849,Samsung CL10A105KB8NNNC (1uF 50V X5R 0603),1,Basic,15777182,EN RC per Espressif datasheet (10k / 1uF)
-SS34,D1,D_SMA,C8678,SS34 40V 3A,1,Basic,1605298,
-SMAJ28A,D2,D_SMA,C148227,Littelfuse SMAJ28A,1,Extended,9225,
-SS14,D3,D_SMA,C2480,SS14 40V 1A,1,Basic,1905923,Blocks the battery from back-feeding USB
-1A 63V,F1,Fuse_1206_3216Metric,C45157,Littelfuse 0468001.NRHF,1,Extended,13597,Carries charge current too. Use 2 A if the panel delivers more than ~0.75 A.
-50mA 30V,F2,Fuse_1210_3225Metric,C47753334,R+O SMD1210-005-30,1,Extended,3613,Limits current if the sensor cable is shorted
-Battery 12 V,J1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,10991,Battery +/- (DM12-1.3)
-Pressure sensor,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,10991,"Pin 1 = sensor + (24 V), pin 2 = sensor signal return"
-BME280 module,J3,PinSocket_1x06_P2.54mm_Vertical,C40877,BOOMELE 2.54-1*6PFemale (1x6 socket 8.5 mm),1,Extended,88054,"Same pin order as v1 J13. Mount at board edge, away from U1/U2."
-UART0,J4,PinHeader_1x03_P2.54mm_Vertical,C49257,BOOMELE 2.54-1*3PPin (1x3 header),1,Extended,371268,Backup flashing / logs with a 3.3 V USB-UART adapter. Pin 2 = module TX.
-USB-C,J5,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,HRO TYPE-C-31-M-12,1,Extended,208124,
-Charger SDLA12TA,J6,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",C2915641,DORABO DB128V-5.08-4P-GN-S,1,Extended,50520,"1 = charger PV+, 2 = charger PV-, 3 = charger BAT+, 4 = charger BAT-"
-Solar panel,J7,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,10991,Panel +/-
-USB PWR,JP2,PinHeader_1x02_P2.54mm_Vertical,C32713268,hanxia HX PZ2.54-1x2P ZZ (1x2 header),1,Extended,133072,Fit only for bench use without a battery. Leave open in the field.
-4.7uH,L1,L_Taiyo-Yuden_NR-40xx,C60117,Sunlord SWPA4018S4R7MT (4.7uH 2.2A Isat 4x4),1,Extended,10766,
-22uH,L2,L_Taiyo-Yuden_NR-40xx,C83443,Sunlord SWPA4018S220MT (22uH 0.8A Isat 4x4),1,Extended,2076,
-AO3407A,"Q1,Q2",SOT-23,C15155,AOS AO3407A,2,Extended,105131,"Reverse-battery protection. Vgs max +/-20 V; Vbat <= 15 V. Conducts both ways once on (charging).; High-side switch for the whole sensor branch (boost, dividers)."
-2N7002,Q3,SOT-23,C8545,2N7002,1,Basic,5037636,
-100k,"R1,R4,R6,R7",R_0603_1608Metric,C25803,UNI-ROYAL 0603WAF1003T5E,4,Basic,18612272,Holds Q2 off; Keeps sensor off during reset / deep sleep; EN pull-up
-31.6k 1%,R2,R_0603_1608Metric,C25967,UNI-ROYAL 0603WAF3162T5E,1,Extended,198903,
-10k 1%,"R3,R9",R_0603_1608Metric,C25804,UNI-ROYAL 0603WAF1002T5E,2,Basic,48000490,
-1k,"R5,R19",R_0603_1608Metric,C21190,UNI-ROYAL 0603WAF1001T5E,2,Basic,36604289,
-390k 1%,R8,R_0603_1608Metric,C23150,UNI-ROYAL 0603WAF3903T5E,1,Preferred,158358,
-13.7k 1%,R10,R_0603_1608Metric,C22793,UNI-ROYAL 0603WAF1372T5E,1,Extended,177879,
-1.15k 1%,R11,R_0603_1608Metric,C2998059,FOJAN FRC0603F1151TS,1,Extended,52805,
-13k 1%,R12,R_0603_1608Metric,C22797,UNI-ROYAL 0603WAF1302T5E,1,Basic,525939,
-2k 1%,R13,R_0603_1608Metric,C22975,UNI-ROYAL 0603WAF2001T5E,1,Basic,8246931,
+Comment,Designator,Footprint,LCSC Part #,MPN,Qty,JLC type,Stock 2026-12-27,Notes
+10uF,"C1,C3",C_1206_3216Metric,C13585,Samsung CL31A106KBHNNNE (10uF 50V X5R 1206),2,Basic,3684678,25 V X5R/X7R 1206; 25 V X5R/X7R. Place at U1 VIN/GND
+100nF,"C2,C8,C9,C10,C12,C14",C_0603_1608Metric,C14663,Yageo CC0603KRX7R9BB104 (100nF 50V X7R 0603),6,Basic,30415509,"50 V rated; Bootstrap, >=16 V; At module 3V3 pin"
+22uF,"C4,C5",C_0805_2012Metric,C45783,Samsung CL21A226MAQNNNE (22uF 25V X5R 0805),2,Basic,3753622,10 V X5R/X7R
+22uF 25V,C6,C_1206_3216Metric,C12891,Samsung CL31A226KAHNNNE (22uF 25V X5R 1206),1,Basic,1755581,
+10uF 50V,C7,C_1206_3216Metric,C13585,Samsung CL31A106KBHNNNE (10uF 50V X5R 1206),1,Basic,3684678,
+33nF,C11,C_0603_1608Metric,C21117,Samsung CL10B333KB8NNNC (33nF 50V X7R 0603),1,Basic,756123,Soft start ~5 ms
+10uF,C13,C_0805_2012Metric,C15850,Samsung CL21A106KAYNNNE (10uF 25V X5R 0805),1,Basic,9433937,10 V. At module 3V3 pin
+1uF,C15,C_0603_1608Metric,C15849,Samsung CL10A105KB8NNNC (1uF 50V X5R 0603),1,Basic,11850825,EN RC per Espressif datasheet (10k / 1uF)
+SS34,D1,D_SMA,C8678,SS34 40V 3A,1,Basic,3465142,
+SMAJ28A,D2,D_SMA,C148227,Littelfuse SMAJ28A,1,Extended,19277,
+SS14,D3,D_SMA,C2480,SS14 40V 1A,1,Basic,2469377,Blocks the battery from back-feeding USB
+1A 63V,F1,Fuse_1206_3216Metric,C45157,Littelfuse 0468001.NRHF,1,Extended,11925,Carries charge current too. Use 2 A if the panel delivers more than ~0.75 A.
+50mA 30V,F2,Fuse_1210_3225Metric,C47753334,R+O SMD1210-005-30,1,Extended,3463,Limits current if the sensor cable is shorted
+Battery 12 V,J1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,31210,Battery +/- (DM12-1.3)
+Pressure sensor,J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,31210,"Pin 1 = sensor + (24 V), pin 2 = sensor signal return"
+BME280 module,J3,PinSocket_1x06_P2.54mm_Vertical,C40877,BOOMELE 2.54-1*6PFemale (1x6 socket 8.5 mm),1,Extended,69171,"Same pin order as v1 J13. Mount at board edge, away from U1/U2."
+UART0,J4,PinHeader_1x03_P2.54mm_Vertical,C49257,BOOMELE 2.54-1*3PPin (1x3 header),1,Extended,286853,Backup flashing / logs with a 3.3 V USB-UART adapter. Pin 2 = module TX.
+USB-C,J5,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,HRO TYPE-C-31-M-12,1,Extended,189739,
+Charger SDLA12TA,J6,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",C2915641,DORABO DB128V-5.08-4P-GN-S,1,Extended,121785,"1 = charger PV+, 2 = charger PV-, 3 = charger BAT+, 4 = charger BAT-"
+Solar panel,J7,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C2915639,DORABO DB128V-5.08-2P-GN-S,1,Extended,31210,Panel +/-
+SW3 (panel),J8,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",C2915641,DORABO DB128V-5.08-4P-GN-S,1,Extended,121785,"Wires to the panel-mounted master switch SW3: 1 = pole A common (lug 2), 2 = pole A on (lug 1), 3 = pole B common (lug 5), 4 = pole B on (lug 4)"
+USB PWR,JP2,PinHeader_1x02_P2.54mm_Vertical,C32713268,hanxia HX PZ2.54-1x2P ZZ (1x2 header),1,Extended,153032,Fit only for bench use without a battery. Leave open in the field.
+4.7uH,L1,L_Taiyo-Yuden_NR-40xx,C60117,Sunlord SWPA4018S4R7MT (4.7uH 2.2A Isat 4x4),1,Extended,6572,
+22uH,L2,L_Taiyo-Yuden_NR-40xx,C83443,Sunlord SWPA4018S220MT (22uH 0.8A Isat 4x4),1,Extended,1392,
+AO3407A,"Q1,Q2",SOT-23,C15155,AOS AO3407A,2,Extended,83084,"Reverse-battery protection. Vgs max +/-20 V; Vbat <= 15 V. Conducts both ways once on (charging).; High-side switch for the whole sensor branch (boost, dividers)."
+2N7002,Q3,SOT-23,C8545,2N7002,1,Basic,4298965,
+100k,"R1,R4,R6,R7",R_0603_1608Metric,C25803,UNI-ROYAL 0603WAF1003T5E,4,Basic,15732552,Holds Q2 off; Keeps sensor off during reset / deep sleep; EN pull-up
+31.6k 1%,R2,R_0603_1608Metric,C25967,UNI-ROYAL 0603WAF3162T5E,1,Extended,163967,
+10k 1%,"R3,R9",R_0603_1608Metric,C25804,UNI-ROYAL 0603WAF1002T5E,2,Basic,53830744,
+1k,"R5,R19",R_0603_1608Metric,C21190,UNI-ROYAL 0603WAF1001T5E,2,Basic,30881223,
+390k 1%,R8,R_0603_1608Metric,C23150,UNI-ROYAL 0603WAF3903T5E,1,Preferred,100199,
+13.7k 1%,R10,R_0603_1608Metric,C22793,UNI-ROYAL 0603WAF1372T5E,1,Extended,152571,
+1.15k 1%,R11,R_0603_1608Metric,C2998059,FOJAN FRC0603F1151TS,1,Extended,35755,
+13k 1%,R12,R_0603_1608Metric,C22797,UNI-ROYAL 0603WAF1302T5E,1,Basic,625755,
+2k 1%,R13,R_0603_1608Metric,C22975,UNI-ROYAL 0603WAF2001T5E,1,Basic,7871826,
 130R 0.1%,R14,R_1206_3216Metric,C2089099,Panasonic ERA-8AEB131V (alt: Yageo RT1206BRD07130RL C870407),1,Extended,35,"Loop shunt, 0.1% 25 ppm, 1206. Matches firmware PRESSURE_SENSOR_OUTPUT_RESISTOR."
-4.7k,"R15,R16,R17",R_0603_1608Metric,C23162,UNI-ROYAL 0603WAF4701T5E,3,Basic,19065868,Limits ADC clamp current to <5 mA if SENS_RET is ever pulled to 24 V; I2C pull-up
-LDR,R18,R_LDR_5.1x4.3mm_P3.4mm_Vertical,C10081,JCHL GL5528 (10-20k) 5 mm LDR,1,Extended,46758,Enclosure light sensor
-5.1k,"R20,R21",R_0603_1608Metric,C23186,UNI-ROYAL 0603WAF5101T5E,2,Basic,14369391,UFP Rd
-10k,"R22,R23,R24,R25",R_0603_1608Metric,C25804,UNI-ROYAL 0603WAF1002T5E,4,Basic,48000490,GPIO8 must be high for download boot; GPIO15 has no internal pull; strap high
-RESET,SW1,SW_Push_1P1T_XKB_TS-1187A,C318884,XKB TS-1187A-B-A-B,1,Basic,363740,
-BOOT,SW2,SW_Push_1P1T_XKB_TS-1187A,C318884,XKB TS-1187A-B-A-B,1,Basic,363740,"Hold BOOT, tap RESET to flash a board that is in deep sleep"
-POWER,SW3,MT-0-202_DPDT_PC_pin,C1788494,Yuen Fung MT-0-202-A101-M200-RS,1,Extended,260,"Master switch: pole A breaks the battery, pole B breaks the panel. Footprint from datasheet."
-TPS62933DRLR,U1,SOT-583-8,C3200405,TI TPS62933DRLR,1,Extended,19691,RT open = 500 kHz. EN open = enabled (internal pull-up; EN max 5.5 V so it must not go to VIN).
-MT3608,U2,SOT-23-6,C84817,Aerosemi MT3608,1,Extended,90959,
-ADS1115IDGSR,U3,MSOP-10_3x3mm_P0.5mm,C37593,TI ADS1115IDGSR,1,Extended,63502,
-ESP32-C6-WROOM-1-N8,U4,ESP32-C6-WROOM-1,C5366877,Espressif ESP32-C6-WROOM-1-N8,1,Extended,4837,"Antenna end at the board edge, no copper under the antenna keep-out. Plastic enclosure."
-USBLC6-2SC6,U5,SOT-23-6,C7519,ST USBLC6-2SC6,1,Extended,1411,
+4.7k,"R15,R16,R17",R_0603_1608Metric,C23162,UNI-ROYAL 0603WAF4701T5E,3,Basic,20832292,Limits ADC clamp current to <5 mA if SENS_RET is ever pulled to 24 V; I2C pull-up
+LDR,R18,R_LDR_5.1x4.3mm_P3.4mm_Vertical,C10081,JCHL GL5528 (10-20k) 5 mm LDR,1,Extended,75014,Enclosure light sensor
+5.1k,"R20,R21",R_0603_1608Metric,C23186,UNI-ROYAL 0603WAF5101T5E,2,Basic,11707565,UFP Rd
+10k,"R22,R23,R24,R25",R_0603_1608Metric,C25804,UNI-ROYAL 0603WAF1002T5E,4,Basic,53830744,GPIO8 must be high for download boot; GPIO15 has no internal pull; strap high
+RESET,SW1,SW_Push_1P1T_XKB_TS-1187A,C318884,XKB TS-1187A-B-A-B,1,Basic,577173,
+BOOT,SW2,SW_Push_1P1T_XKB_TS-1187A,C318884,XKB TS-1187A-B-A-B,1,Basic,577173,"Hold BOOT, tap RESET to flash a board that is in deep sleep"
+POWER,SW3,MT-0-202_DPDT_PC_pin,C1788494,Yuen Fung MT-0-202-A101-M200-RS,1,Extended,814,"Master switch, mounted in the enclosure wall (not on the PCB) and wired to J8. Pole A breaks the battery, pole B breaks the panel. Wire lug 2 -> J8.1, lug 1 -> J8.2, lug 5 -> J8.3, lug 4 -> J8.4."
+TPS62933DRLR,U1,SOT-583-8,C3200405,TI TPS62933DRLR,1,Extended,9285,RT open = 500 kHz. EN open = enabled (internal pull-up; EN max 5.5 V so it must not go to VIN).
+MT3608,U2,SOT-23-6,C84817,Aerosemi MT3608,1,Extended,138152,
+ADS1115IDGSR,U3,MSOP-10_3x3mm_P0.5mm,C37593,TI ADS1115IDGSR,1,Extended,33230,
+ESP32-C6-WROOM-1-N8,U4,ESP32-C6-WROOM-1,C5366877,Espressif ESP32-C6-WROOM-1-N8,1,Extended,2768,"Antenna end at the board edge, no copper under the antenna keep-out. Plastic enclosure."
+USBLC6-2SC6,U5,SOT-23-6,C7519,ST USBLC6-2SC6,1,Extended,28423,
