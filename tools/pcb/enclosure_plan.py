@@ -11,7 +11,7 @@ import sys
 
 IN_W, IN_L = 144.0, 223.0          # inside width (x) and length (y)
 BOSS_D, BOSS_WALL = 6.0, 8.0       # boss diameter, wall to boss centre
-LONG_BOSS_Y = (30.75, 55.75, 80.75)  # per half: middle at half/2, 25 mm pitch
+LONG_BOSS_Y = (30.75, 55.0, 79.25)  # per half; outer two confirmed by test print, middle approximate
 SHORT_BOSS_X = (-35.0, 0.0, 35.0)
 MID_POST = dict(depth=10.0, width=14.0, fillet=2.0)
 CORNER = dict(x=20.0, y=10.0)      # along the short wall, along the long wall

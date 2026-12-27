@@ -12,7 +12,7 @@ The box is symmetric about both centre lines.
 | Inside length × width | 223 × 144 |
 | Wall thickness | about 3 |
 | Floor bosses | Ø6, 6 high, Ø3 hole, centre 8 from the inner wall |
-| Bosses on each long wall | x = ±64; y = ±30.75, ±55.75, ±80.75 (3 per half, 25 pitch) |
+| Bosses on each long wall | x = ±64; y = ±30.75, about ±55, ±79.25 (outer pair corrected from the test print) |
 | Bosses on each end wall | y = ±103.5; x = −35, 0, +35 |
 | Middle lid-screw posts | at y = 0 on both long walls: 10 deep, 14 wide, R2 fillet to the wall |
 | Corner lid-screw posts | 20 along the end wall × 10 along the long wall |
@@ -26,12 +26,12 @@ The box is symmetric about both centre lines.
 A 3D-printed plate (`plate.scad`, `plate.stl`) sits on the bosses and holds everything:
 
 - **Plate:** 140 × 219 × 3 mm (2 mm gap to the walls), notched around the lid-screw posts and
-  the cable glands. Eight screws into the long-wall bosses at y = ±30.75 and ±80.75, through
+  the cable glands. Eight screws into the long-wall bosses at y = ±30.75 and ±79.25, through
   Ø3.7 holes. The other bosses only support it.
 - **PCB:** 100 × 82 mm in the top half (y = 16 to 98), on four 6 mm standoffs with M3 screws.
   Hole pattern 92 × 58 mm. The antenna is at the top edge, the terminal blocks at the bottom
   edge, with five rests under them to take the push of a screwdriver.
-- **Battery:** stands on the box floor in the middle opening (100 × 45 mm), held by a 15 mm
+- **Battery:** stands on the box floor in the middle opening (98 × 43 mm), held by a 15 mm
   collar. Slots take a 20 mm hook-and-loop strap over the top. Use it: the opening stops the
   battery sliding, but when the box hangs on a wall only a strap stops it tipping out.
 - **Charger:** on four 4 mm screw posts by the cable wall. The two zip-tie slots beside it are
@@ -52,8 +52,8 @@ A 3D-printed plate (`plate.scad`, `plate.stl`) sits on the bosses and holds ever
 battery 52 mm plus terminals and wires (about 65 mm). The lid is at 78 mm.
 
 **Printing:** as oriented, no supports, in PETG or ASA (PLA softens in a sun-heated box). It
-needs a bed of at least 219 mm in one direction. Screw holes are modelled 0.1 mm larger than the
-sizes above (`fit` in `plate.scad`) to suit the printer used here, a Bambu Lab X1C.
+needs a bed of at least 219 mm in one direction. Screw holes and the battery opening are modelled
+0.1 mm larger than the sizes above (`fit` in `plate.scad`) to suit the printer used here, a Bambu Lab X1C.
 
 **Test print:** `build_plate.sh` also writes `mockup/plate-test.stl`, a 1.2 mm flat plate with the
 same outline, openings and holes, for checking positions before printing the real one.

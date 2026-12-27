@@ -7,14 +7,14 @@
 // Measurements: enclosure.md. Print flat, this way up, no supports. PETG or ASA, not PLA.
 
 /* [Printer] */
-fit = 0.1;                  // added to the diameter of every screw hole; 0 for a printer that needs none.
-                            // Not applied elsewhere: the wall and battery gaps are 1 mm or more
+fit = 0.1;                  // added to the screw hole diameters and the battery opening; 0 for a
+                            // printer that needs none. Not applied to the outline: it has a 2 mm gap
 
 /* [Box] */
 box = [144, 223];
 margin = 2;                 // gap to the wall, all round
 boss_h = 6;
-long_boss = [64, [30.75, 80.75]];     // x, y of the bosses used for plate screws
+long_boss = [64, [30.75, 79.25]];     // x, y of the bosses used for plate screws
 corner_post = [20, 10];
 mid_post = [10, 14];
 post_gap = 2;
@@ -36,7 +36,7 @@ standoff_hole = 2.7;        // 2.7: M3 cuts its own thread. 4.0: M3 heat-set ins
 
 /* [Battery] */
 bat = [98, 43, 52];
-bat_gap = 1;                // each side
+bat_gap = fit / 2;          // each side: the test print showed 98 x 43 is enough
 bat_y = -43.5;              // centre
 collar_h = 15;              // above the plate
 collar_w = 2.4;
