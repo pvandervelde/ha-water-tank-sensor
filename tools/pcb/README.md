@@ -43,7 +43,10 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 | `jlc_lookup.py` | Searches the JLCPCB parts library and shows Basic/Extended status and live stock. Runs on the host; needs network access. |
 | `enclosure_plan.py` | Draws the enclosure floor plan (bosses, screw posts, PCB, battery, charger) as an SVG, from the measurements in `schematics/v2/mechanical/enclosure.md`. |
 | `build_board.py` | Builds the unrouted board from the schematic netlist: outline, mounting holes, BME280 slot, antenna keep-out, net classes and design rules, footprints with their placement (the `PLACEMENT` table), connector labels and reference text. Refuses to overwrite a board that already has tracks unless you pass `--force`. |
-| `check_board.sh` | Runs `build_board.py`, DRC and `render_board.sh` in one go. |
+| `route_board.sh` | Rebuilds the finished board from the schematic: `build_board.py`, then the hand-routed nets in `route_board.py`, then Freerouting for the rest, ground pours, stitching vias and DRC. Takes about 15 seconds. **It overwrites `tank-sensor-v2.kicad_pcb`**, so edits made in the KiCad editor are lost; put changes in the scripts instead. |
+| `via_check.py` | Lists vias that touch an SMD pad or sit under the USB socket, which DRC doesn't check. |
+| `render_copper.sh` | Renders both sides of a routed board: copper and silkscreen SVGs, and 3D PNGs. |
+| `check_board.sh` | For the placement stage only (refuses to run once the board has tracks). Runs `build_board.py`, DRC and `render_board.sh` in one go. |
 | `build_plate.sh` | Builds the enclosure plate (`schematics/v2/mechanical/plate.py`, build123d): 3MF and STL, a thin test plate, STEP files and drawings. Run it through the container. |
 | `render_board.sh` | Renders a board to a 2D placement SVG and a 3D top view PNG. |
 | `drc_summary.py` | Summarises a `kicad-cli pcb drc --format json` report by type. |
@@ -72,8 +75,10 @@ $K kicad-cli sch export bom --fields 'Reference,Value,Footprint,LCSC,MPN,Descrip
     --group-by '' -o parts.csv tank-sensor-v2.kicad_sch
 python3 ../../tools/pcb/make_bom.py parts.csv notes BOM-JLCPCB.csv
 
-# Board: build, check, render, mock-up files
-$K python3 ../../tools/pcb/build_board.py tank-sensor-v2.kicad_sch tank-sensor-v2.kicad_pcb
+# Board: rebuild and route (overwrites the board), check, render, mock-up files
+$K ../../tools/pcb/route_board.sh
+$K python3 ../../tools/pcb/via_check.py tank-sensor-v2.kicad_pcb
+$K ../../tools/pcb/render_copper.sh tank-sensor-v2.kicad_pcb renders
 $K kicad-cli pcb drc --severity-all --schematic-parity --format json -o /tmp/drc.json tank-sensor-v2.kicad_pcb
 $K python3 ../../tools/pcb/drc_summary.py /tmp/drc.json
 $K ../../tools/pcb/render_board.sh tank-sensor-v2.kicad_pcb renders

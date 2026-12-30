@@ -16,6 +16,7 @@ board, +x to the right, +y down. The top edge faces the enclosure's top end wall
 schematics/v2/mechanical/enclosure.md.
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -38,6 +39,9 @@ HOLE_FP = 'MountingHole:MountingHole_3.2mm_M3'
 SLOT = dict(x0=70.0, x1=93.0, y=11.5, w=1.6)
 # Extra copper keep-out either side of the module's own antenna keep-out
 ANTENNA_KEEPOUT = dict(x0=29.0, x1=59.0, y0=0.0, y1=7.0)
+# No ground pour around the BME280 header, so the copper doesn't carry heat to it
+BME_NO_POUR = dict(x0=69.0, x1=94.5, y0=0.0, y1=11.5)
+SCREW_KEEPOUT_R = 3.3  # no tracks or vias under the M3 screw heads
 
 # ref: (x, y, rotation in degrees)
 PLACEMENT = {
@@ -49,16 +53,16 @@ PLACEMENT = {
     'J5': (79.3, 77.8, 0),     # USB-C, opening at the bottom edge
     'J2': (90.2, 76.3, 0),    # pressure sensor
     # --- battery input, reverse protection ---
-    'F1': (33.0, 63.0, 0),
+    'F1': (33.0, 63.0, 180),
     'Q1': (14.0, 62.5, 0),
     'R1': (14.0, 58.5, 0),
-    'C1': (20.0, 62.5, 90),
-    'C2': (23.0, 62.5, 90),
+    'C1': (20.0, 62.5, 270),
+    'C2': (23.0, 62.5, 270),
     'TP1': (27.0, 58.5, 0),
     # --- 3.3 V buck (U1) ---
     'U1': (18.0, 46.0, 0),
-    'C3': (14.0, 46.5, 90),    # VIN
-    'C12': (21.5, 43.5, 0),    # BST
+    'C3': (14.0, 46.5, 270),   # VIN
+    'C12': (21.5, 43.5, 180),  # BST
     'L1': (23.5, 48.5, 0),
     'C4': (28.5, 48.5, 90),
     'C5': (31.0, 48.5, 90),
@@ -71,14 +75,14 @@ PLACEMENT = {
     'U5': (79.3, 69.0, 90),
     'R20': (73.8, 71.0, 90),
     'R21': (84.8, 71.0, 90),
-    'JP2': (52.0, 64.5, 90),
-    'D3': (44.0, 64.5, 180),
+    'JP2': (54.54, 64.5, 270),
+    'D3': (44.0, 64.5, 0),
     # --- module and its support parts ---
     'U4': (44.0, 16.6, 0),     # antenna at the top edge
     'C13': (32.0, 9.3, 90),
     'C14': (29.5, 9.3, 90),
     'R22': (30.5, 13.0, 0),
-    'C15': (30.5, 16.0, 0),
+    'C15': (30.5, 16.0, 180),
     'SW1': (21.0, 14.0, 0),    # RESET
     'R24': (30.5, 20.0, 0),
     'R25': (57.0, 11.5, 0),
@@ -97,7 +101,7 @@ PLACEMENT = {
     'L2': (64.5, 61.0, 0),
     'U2': (70.0, 59.5, 0),
     'R7': (70.0, 54.5, 0),
-    'D1': (70.5, 65.0, 0),
+    'D1': (70.5, 65.0, 180),
     'C7': (76.5, 63.3, 90),
     'C8': (79.0, 63.0, 90),
     'R8': (75.5, 57.0, 0),
@@ -112,8 +116,8 @@ PLACEMENT = {
     'R13': (77.0, 30.5, 90),
     'R10': (73.5, 38.0, 90),
     'R11': (77.0, 38.0, 90),
-    'C9': (81.0, 41.0, 90),
-    'R15': (84.0, 41.0, 90),
+    'C9': (81.0, 41.0, 270),
+    'R15': (84.0, 41.0, 270),
     'TP4': (78.5, 44.0, 0),
     'R14': (92.0, 52.0, 90),  # loop shunt
     'R18': (90.5, 24.5, 0),   # LDR
@@ -207,18 +211,24 @@ def add_outline(board):
     arc((SLOT['x0'], SLOT['y']), (SLOT['x0'], SLOT['y'] + h), 180)
 
 
-def add_keepout(board, k, name):
+def add_keepout(board, k, name, tracks=True, pour=True, pads=True):
+    """Rule area over both copper layers; k is a rectangle, or x, y, r for a circle."""
     z = pcbnew.ZONE(board)
     z.SetIsRuleArea(True)
     z.SetZoneName(name)
     ls = pcbnew.LSET()
     ls.AddLayer(pcbnew.F_Cu), ls.AddLayer(pcbnew.B_Cu)
     z.SetLayerSet(ls)
-    z.SetDoNotAllowTracks(True), z.SetDoNotAllowVias(True), z.SetDoNotAllowPads(True)
-    z.SetDoNotAllowZoneFills(True), z.SetDoNotAllowFootprints(False)
+    z.SetDoNotAllowTracks(tracks), z.SetDoNotAllowVias(tracks), z.SetDoNotAllowPads(pads)
+    z.SetDoNotAllowZoneFills(pour), z.SetDoNotAllowFootprints(False)
     o = z.Outline()
     o.NewOutline()
-    for x, y in ((k['x0'], k['y0']), (k['x1'], k['y0']), (k['x1'], k['y1']), (k['x0'], k['y1'])):
+    if 'r' in k:
+        pts = [(k['x'] + k['r'] * math.cos(a * math.pi / 12), k['y'] + k['r'] * math.sin(a * math.pi / 12))
+               for a in range(24)]
+    else:
+        pts = [(k['x0'], k['y0']), (k['x1'], k['y0']), (k['x1'], k['y1']), (k['x0'], k['y1'])]
+    for x, y in pts:
         o.Append(pt(x, y))
     board.Add(z)
 
@@ -358,6 +368,9 @@ def main(argv):
     setup_rules(board)
     add_outline(board)
     add_keepout(board, ANTENNA_KEEPOUT, 'antenna clearance')
+    add_keepout(board, BME_NO_POUR, 'BME280 thermal', tracks=False, pads=False)
+    for i, (x, y) in enumerate(HOLES, 1):
+        add_keepout(board, dict(x=x, y=y, r=SCREW_KEEPOUT_R), f'screw head H{i}', pour=False, pads=False)
 
     missing = [c['ref'] for c in comps if c['ref'] not in PLACEMENT]
     if missing:

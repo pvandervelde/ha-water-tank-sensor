@@ -10,7 +10,7 @@ stays on a header.
 |---|---|
 | `tank-sensor-v2.kicad_sch` | Schematic (A3, single sheet, six blocks A–F), KiCad 10 format |
 | `tank-sensor-v2.kicad_pro` | Project file |
-| `tank-sensor-v2.kicad_pcb` | Board, 100 × 82 mm, 2 layers. Placed, not yet routed. Built by `tools/pcb/build_board.py` |
+| `tank-sensor-v2.kicad_pcb` | Board, 100 × 82 mm, 2 layers. Placed and routed by script: `tools/pcb/route_board.sh` rebuilds it from the schematic |
 | `tank-sensor-v2.kicad_dru` | Custom DRC rule: 0.15 mm between the fine-pitch pads of U1 and U3 |
 | `mechanical/` | Enclosure measurements, floor plan, 3D-printed mounting plate (`plate.py`, `plate.3mf`, `plate.stl`), and (generated, not committed) mock-up STEP and 1:1 PDF |
 | `tank_v2.kicad_sym` + `sym-lib-table` | Project symbol library for the new parts |
@@ -18,7 +18,7 @@ stays on a header.
 | `3dmodels/` | 3D models not in the KiCad library, stored as compressed STEP (`.stpZ`) |
 | `lcsc-parts.csv` | LCSC/MPN choices, applied to the schematic with `tools/pcb/set_fields.py` |
 | `BOM-JLCPCB.csv` | Grouped BOM with LCSC numbers, JLC Basic/Extended status and stock |
-| `reports/` | ERC report and the SW3 footprint vs. datasheet comparison |
+| `reports/` | ERC and DRC reports, board renders (3D and copper, both sides), and the SW3 footprint vs. datasheet comparison |
 | `preview.png` | Rendered preview of the sheet |
 
 The tools for checking and building this project are in `tools/pcb/`. They run in a
@@ -118,7 +118,10 @@ Either way, seal the cable jacket in its gland so water can't wick along the cab
 - **Still to tidy in the editor:** some reference/value texts overlap labels
   (select all → Autoplace Fields).
 
-## Layout notes for the PCB stage
+## Board layout
+
+DRC, including schematic parity, is clean: 0 errors, 0 warnings, 0 unconnected (`reports/drc.rpt`).
+The bottom layer is almost entirely ground. The rules the layout follows:
 
 - Put the module's antenna end at the board edge, with no copper (any layer) under the antenna keep-out.
 - Keep the USB D+/D- pair short and routed together, with U5 close to J5.
