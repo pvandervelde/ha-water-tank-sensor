@@ -6,3 +6,5 @@
 *.wrl  binary
 *.3mf  binary
 *.stl  binary
+*.zip  binary
+*.pdf  binary

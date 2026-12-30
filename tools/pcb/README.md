@@ -46,6 +46,10 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 | `route_board.sh` | Rebuilds the finished board from the schematic: `build_board.py`, then the hand-routed nets in `route_board.py`, then Freerouting for the rest, ground pours, stitching vias and DRC. Takes about 15 seconds. **It overwrites `tank-sensor-v2.kicad_pcb`**, so edits made in the KiCad editor are lost; put changes in the scripts instead. |
 | `via_check.py` | Lists vias that touch an SMD pad or sit under the USB socket, which DRC doesn't check. |
 | `render_copper.sh` | Renders both sides of a routed board: copper and silkscreen SVGs, and 3D PNGs. |
+| `make_fab.sh` | Builds the JLCPCB package in `fab/v2/`: Gerbers, drills, BOM and placement files, schematic PDF and 3D render. Stops if DRC finds anything. |
+| `check_fab.py` | Checks the exported layers and drill counts against the board (run by `make_fab.sh`). |
+| `make_cpl.py` | Writes the placement file, converting rotations and centres by matching KiCad's pads to JLC's (run by `make_fab.sh`). |
+| `jlc_footprints.py` | Saves the pad positions of JLC's library footprints to `schematics/v2/jlc-footprints.json`. Runs on the host; needed only when a part changes. |
 | `check_board.sh` | For the placement stage only (refuses to run once the board has tracks). Runs `build_board.py`, DRC and `render_board.sh` in one go. |
 | `build_plate.sh` | Builds the enclosure plate (`schematics/v2/mechanical/plate.py`, build123d): 3MF and STL, a thin test plate, STEP files and drawings. Run it through the container. |
 | `render_board.sh` | Renders a board to a 2D placement SVG and a 3D top view PNG. |
@@ -79,6 +83,9 @@ python3 ../../tools/pcb/make_bom.py parts.csv notes BOM-JLCPCB.csv
 $K ../../tools/pcb/route_board.sh
 $K python3 ../../tools/pcb/via_check.py tank-sensor-v2.kicad_pcb
 $K ../../tools/pcb/render_copper.sh tank-sensor-v2.kicad_pcb renders
+
+# JLCPCB package, into fab/v2
+$K ../../tools/pcb/make_fab.sh
 $K kicad-cli pcb drc --severity-all --schematic-parity --format json -o /tmp/drc.json tank-sensor-v2.kicad_pcb
 $K python3 ../../tools/pcb/drc_summary.py /tmp/drc.json
 $K ../../tools/pcb/render_board.sh tank-sensor-v2.kicad_pcb renders

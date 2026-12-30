@@ -18,6 +18,8 @@ stays on a header.
 | `3dmodels/` | 3D models not in the KiCad library, stored as compressed STEP (`.stpZ`) |
 | `lcsc-parts.csv` | LCSC/MPN choices, applied to the schematic with `tools/pcb/set_fields.py` |
 | `BOM-JLCPCB.csv` | Grouped BOM with LCSC numbers, JLC Basic/Extended status and stock |
+| `jlc-footprints.json` | Pad positions of JLC's library footprints, used to convert part rotations for assembly |
+| `../../fab/v2/` | Files for ordering from JLCPCB; start with `ORDER-NOTES.md` |
 | `reports/` | ERC and DRC reports, board renders (3D and copper, both sides), and the SW3 footprint vs. datasheet comparison |
 | `preview.png` | Rendered preview of the sheet |
 
