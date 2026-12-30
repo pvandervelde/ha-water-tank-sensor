@@ -11,8 +11,8 @@ The box is symmetric about both centre lines.
 |---|---|
 | Inside length × width | 223 × 144 |
 | Wall thickness | about 3 |
-| Floor bosses | Ø6, 6 high, Ø3 hole, centre 8 from the inner wall |
-| Bosses on each long wall | x = ±64; y = ±30.75, about ±55, ±79.25 (outer pair corrected from the test print) |
+| Floor bosses | Ø6, 6 high, Ø3 hole, centre about 8 from the inner wall |
+| Bosses on each long wall | x = ±63.5; y = ±29.75, about ±55, ±78.25 (±29.75 and ±78.25 corrected from the full-size print) |
 | Bosses on each end wall | y = ±103.5; x = −35, 0, +35 |
 | Middle lid-screw posts | at y = 0 on both long walls: 10 deep, 14 wide, R2 fillet to the wall |
 | Corner lid-screw posts | 20 along the end wall × 10 along the long wall |
@@ -27,7 +27,7 @@ A 3D-printed plate (`plate.py`; print `plate.3mf` or `plate.stl`) sits on the bo
 everything (`plate-assembly.svg` shows it assembled):
 
 - **Plate:** 140 × 219 × 3 mm (2 mm gap to the walls), notched around the lid-screw posts and
-  the cable glands. Eight screws into the long-wall bosses at y = ±30.75 and ±79.25, through
+  the cable glands. Eight screws into the long-wall bosses at y = ±29.75 and ±78.25, through
   Ø3.7 holes. The other bosses only support it.
 - **PCB:** 100 × 82 mm in the top half (y = 16 to 98), on four 6 mm standoffs with M3 screws.
   Hole pattern 92 × 58 mm. The antenna is at the top edge, the terminal blocks at the bottom

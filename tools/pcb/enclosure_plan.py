@@ -10,8 +10,9 @@ from schematics/v2/mechanical/enclosure.md; change them here and there together.
 import sys
 
 IN_W, IN_L = 144.0, 223.0          # inside width (x) and length (y)
-BOSS_D, BOSS_WALL = 6.0, 8.0       # boss diameter, wall to boss centre
-LONG_BOSS_Y = (30.75, 55.0, 79.25)  # per half; outer two confirmed by test print, middle approximate
+BOSS_D, BOSS_WALL = 6.0, 8.0       # boss diameter, end wall to boss centre
+LONG_BOSS_X = 63.5                 # from the full-size print
+LONG_BOSS_Y = (29.75, 55.0, 78.25)  # per half; outer two from the full-size print, middle approximate
 SHORT_BOSS_X = (-35.0, 0.0, 35.0)
 MID_POST = dict(depth=10.0, width=14.0, fillet=2.0)
 CORNER = dict(x=20.0, y=10.0)      # along the short wall, along the long wall
@@ -21,7 +22,7 @@ GLAND_NUT = dict(w=28.0, depth=12.0)  # rough M20 gland locknut inside the wall
 
 # Matches plate.py
 BOARD = dict(x0=-50.0, x1=50.0, y0=16.0, y1=98.0)
-HOLES = [(sx * (IN_W / 2 - BOSS_WALL), sy * y) for sx in (-1, 1) for sy in (-1, 1)
+HOLES = [(sx * LONG_BOSS_X, sy * y) for sx in (-1, 1) for sy in (-1, 1)
          for y in (LONG_BOSS_Y[0], LONG_BOSS_Y[2])]  # plate screws
 BATTERY = dict(x0=-49.0, x1=49.0, y0=-65.0, y1=-22.0, label='battery 98 x 43')
 CHARGER = dict(x0=-23.0, x1=23.0, y0=-96.0, y1=-76.0, label='SDLA12TA')
@@ -69,7 +70,7 @@ def main(out):
     rect(BATTERY, '#d9e4f5', '#33558a')
     rect(CHARGER, '#f5e2c8', '#8a5a1f')
 
-    bosses = [(sx * (hx - BOSS_WALL), sy * y) for sx in (-1, 1) for sy in (-1, 1) for y in LONG_BOSS_Y]
+    bosses = [(sx * LONG_BOSS_X, sy * y) for sx in (-1, 1) for sy in (-1, 1) for y in LONG_BOSS_Y]
     bosses += [(x, sy * (hy - BOSS_WALL)) for x in SHORT_BOSS_X for sy in (-1, 1)]
     for x, y in bosses:
         used = any(abs(x - a) < 0.01 and abs(y - b) < 0.01 for a, b in HOLES)
