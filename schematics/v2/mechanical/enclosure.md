@@ -23,7 +23,7 @@ The box is symmetric about both centre lines.
 
 ## Layout
 
-A 3D-printed plate (`plate.scad`, `plate.stl`) sits on the bosses and holds everything:
+A 3D-printed plate (`plate.scad`; print `plate.3mf` or `plate.stl`) sits on the bosses and holds everything:
 
 - **Plate:** 140 × 219 × 3 mm (2 mm gap to the walls), notched around the lid-screw posts and
   the cable glands. Eight screws into the long-wall bosses at y = ±30.75 and ±79.25, through
@@ -55,7 +55,7 @@ battery 52 mm plus terminals and wires (about 65 mm). The lid is at 78 mm.
 needs a bed of at least 219 mm in one direction. Screw holes and the battery opening are modelled
 0.1 mm larger than the sizes above (`fit` in `plate.scad`) to suit the printer used here, a Bambu Lab X1C.
 
-**Test print:** `build_plate.sh` also writes `mockup/plate-test.stl`, a 1.2 mm flat plate with the
+**Test print:** `build_plate.sh` also writes `mockup/plate-test.3mf` and `.stl`, a 1.2 mm flat plate with the
 same outline, openings and holes, for checking positions before printing the real one.
 
 A 19 mm opening suits an M20 or PG13.5 cable gland directly. An M12 panel socket usually has a

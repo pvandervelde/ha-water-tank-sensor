@@ -4,3 +4,5 @@
 *.step binary
 *.STEP binary
 *.wrl  binary
+*.3mf  binary
+*.stl  binary
