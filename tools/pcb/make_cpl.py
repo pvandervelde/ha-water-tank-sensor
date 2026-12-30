@@ -82,12 +82,12 @@ def main(argv):
         rows.append([ref, f'{x + dx:.3f}mm', f'{y + dy:.3f}mm', 'Top', f'{final:g}'])
         report.append([ref, code, f'{angle % 360:g}', turn, f'{final:g}', f'{shift[0]:.2f}', f'{shift[1]:.2f}', f'{err:.2f}', how])
     with open(argv[4], 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator='\n')
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         w.writerows(rows)
     if '--report' in argv:
         with open(argv[argv.index('--report') + 1], 'w', newline='', encoding='utf-8') as f:
-            w = csv.writer(f)
+            w = csv.writer(f, lineterminator='\n')
             w.writerow(['Designator', 'LCSC', 'KiCad angle', 'Added turn', 'CPL angle', 'Shift X', 'Shift Y',
                         'Worst pad mismatch (mm)', 'Matched by'])
             w.writerows(report)

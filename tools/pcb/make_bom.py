@@ -67,7 +67,7 @@ def main(argv):
     parts = [p for p in load_parts(net) if not p['dnp'] and p['ref'] not in exclude]
     groups = group(parts)
     with open(out, 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator='\n')
         if mode == 'jlc':
             w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
             for g in groups:
