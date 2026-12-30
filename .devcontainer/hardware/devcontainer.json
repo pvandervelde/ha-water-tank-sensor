@@ -1,0 +1,20 @@
+// Dev container for the hardware (KiCad) side of the repository.
+// In VS Code: "Dev Containers: Reopen in Container" and pick "Hardware (KiCad + Freerouting)".
+// Without VS Code, use tools/pcb/kicad-container.sh, which builds the same image.
+{
+  "name": "Hardware (KiCad + Freerouting)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "kicad",
+  "updateRemoteUserUID": true,
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  // Rootless podman: map your host user onto the container user so files written in
+  // the container stay owned by you. Remove this line when using Docker.
+  "runArgs": ["--userns=keep-id", "--security-opt", "label=disable"],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

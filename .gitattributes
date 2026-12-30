@@ -40,3 +40,10 @@
 *.f3d binary
 *.dwg binary
 # <<< line-endings (managed) <<<
+
+# 3D models that the block above doesn't cover (stpZ = gzip-compressed STEP, which KiCad
+# reads directly). They are small enough after compression that Git LFS isn't needed.
+*.stpZ binary
+*.step binary
+*.STEP binary
+*.wrl binary

@@ -1,0 +1,8 @@
+(version 1)
+
+# U3 (MSOP-10) and U1 (SOT-583) have 0.5 mm pitch pads that sit 0.15 mm apart.
+# JLC's standard process handles 0.127 mm, so allow 0.15 between pads of the same
+# part. Everything else keeps the 0.2 mm net class clearance.
+(rule "fine-pitch pads within U1 and U3"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U3') && B.memberOfFootprint('U3')) || (A.memberOfFootprint('U1') && B.memberOfFootprint('U1')))")
+  (constraint clearance (min 0.15mm)))
