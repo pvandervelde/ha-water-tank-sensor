@@ -10,7 +10,8 @@ in a container, so the only thing you need on your machine is **podman** or **do
 
 - the official `kicad/kicad:10.0.8-full` image: `kicad-cli`, the `pcbnew` Python module,
   and the KiCad symbol, footprint and 3D libraries
-- OpenSCAD, for the 3D-printed enclosure plate
+- build123d 0.15.0 for the 3D-printed enclosure plate, in its own Python environment
+  (`/opt/build123d/bin/python`)
 - Freerouting 2.6.0 on OpenJDK 25, as the `freerouting` command (headless, analytics off)
 
 ```sh
@@ -43,7 +44,7 @@ The KiCad GUI isn't in the container. Use a local KiCad 10 install (for example 
 | `enclosure_plan.py` | Draws the enclosure floor plan (bosses, screw posts, PCB, battery, charger) as an SVG, from the measurements in `schematics/v2/mechanical/enclosure.md`. |
 | `build_board.py` | Builds the unrouted board from the schematic netlist: outline, mounting holes, BME280 slot, antenna keep-out, net classes and design rules, footprints with their placement (the `PLACEMENT` table), connector labels and reference text. Refuses to overwrite a board that already has tracks unless you pass `--force`. |
 | `check_board.sh` | Runs `build_board.py`, DRC and `render_board.sh` in one go. |
-| `build_plate.sh` | Exports the enclosure plate (`schematics/v2/mechanical/plate.scad`) to 3MF and STL and renders previews. |
+| `build_plate.sh` | Builds the enclosure plate (`schematics/v2/mechanical/plate.py`, build123d): 3MF and STL, a thin test plate, STEP files and drawings. Run it through the container. |
 | `render_board.sh` | Renders a board to a 2D placement SVG and a 3D top view PNG. |
 | `drc_summary.py` | Summarises a `kicad-cli pcb drc --format json` report by type. |
 | `make_bom.py` | Builds the annotated BOM (with live stock) or the JLC upload BOM from a kicad-cli BOM export. |

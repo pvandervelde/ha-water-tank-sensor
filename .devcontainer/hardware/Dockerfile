@@ -8,13 +8,12 @@ FROM docker.io/kicad/kicad:10.0.8-full@sha256:59ed20325831221e480f11cd3a198be4aa
 
 USER root
 
-# OpenSCAD builds the enclosure plate (xvfb/xauth let it render previews headless).
 # Freerouting 2.6 is built for Java 25. git/git-lfs/make are for working in the devcontainer.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         openjdk-25-jre-headless \
         ca-certificates curl git git-lfs make \
-        openscad xvfb xauth \
+        python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
 # The release only publishes checksums for the CLI archives, not for the jar, so the
@@ -28,6 +27,12 @@ RUN mkdir -p /opt/freerouting \
     && printf '#!/bin/sh\n# Headless, no usage analytics (Freerouting 2.x sends them by default)\nexec java -Djava.awt.headless=true -jar /opt/freerouting/freerouting.jar --gui.enabled=false --usage_and_diagnostic_data.disable_analytics=true "$@"\n' \
         > /usr/local/bin/freerouting \
     && chmod 755 /usr/local/bin/freerouting
+
+# build123d builds the enclosure plate. It has its own environment so that its packages
+# can't affect the system Python that pcbnew uses.
+ARG BUILD123D_VERSION=0.15.0
+RUN python3 -m venv /opt/build123d \
+    && /opt/build123d/bin/pip install --no-cache-dir "build123d==${BUILD123D_VERSION}"
 
 USER kicad
 WORKDIR /work

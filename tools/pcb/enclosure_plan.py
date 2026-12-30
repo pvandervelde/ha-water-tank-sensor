@@ -19,7 +19,7 @@ CABLE_HOLES_X = (-40.0, 40.0)      # in the cable wall, 19 mm diameter
 CABLE_HOLE_D = 19.0
 GLAND_NUT = dict(w=28.0, depth=12.0)  # rough M20 gland locknut inside the wall
 
-# Matches plate.scad
+# Matches plate.py
 BOARD = dict(x0=-50.0, x1=50.0, y0=16.0, y1=98.0)
 HOLES = [(sx * (IN_W / 2 - BOSS_WALL), sy * y) for sx in (-1, 1) for sy in (-1, 1)
          for y in (LONG_BOSS_Y[0], LONG_BOSS_Y[2])]  # plate screws

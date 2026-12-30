@@ -23,7 +23,8 @@ The box is symmetric about both centre lines.
 
 ## Layout
 
-A 3D-printed plate (`plate.scad`; print `plate.3mf` or `plate.stl`) sits on the bosses and holds everything:
+A 3D-printed plate (`plate.py`; print `plate.3mf` or `plate.stl`) sits on the bosses and holds
+everything (`plate-assembly.svg` shows it assembled):
 
 - **Plate:** 140 × 219 × 3 mm (2 mm gap to the walls), notched around the lid-screw posts and
   the cable glands. Eight screws into the long-wall bosses at y = ±30.75 and ±79.25, through
@@ -45,7 +46,7 @@ A 3D-printed plate (`plate.scad`; print `plate.3mf` or `plate.stl`) sits on the 
   the screw reaches the box floor and its seal. The boss holes measure 3 mm, so an M3 screw will
   probably not grip; a 3.5 mm self-tapping screw should.
 - **PCB to plate:** M3 × 8, cutting its own thread in the 2.7 mm holes. For M3 heat-set inserts
-  set `standoff_hole = 4.0`.
+  set `STANDOFF_HOLE = 4.0`.
 - **Charger to plate:** M2 × 6, cutting its own thread in the 1.7 mm holes.
 
 **Heights above the box floor:** plate 6–9 mm, PCB top 16.6 mm, terminal blocks about 31 mm,
@@ -53,7 +54,7 @@ battery 52 mm plus terminals and wires (about 65 mm). The lid is at 78 mm.
 
 **Printing:** as oriented, no supports, in PETG or ASA (PLA softens in a sun-heated box). It
 needs a bed of at least 219 mm in one direction. Screw holes and the battery opening are modelled
-0.1 mm larger than the sizes above (`fit` in `plate.scad`) to suit the printer used here, a Bambu Lab X1C.
+0.1 mm larger than the sizes above (`FIT` in `plate.py`) to suit the printer used here, a Bambu Lab X1C.
 
 **Test print:** `build_plate.sh` also writes `mockup/plate-test.3mf` and `.stl`, a 1.2 mm flat plate with the
 same outline, openings and holes, for checking positions before printing the real one.

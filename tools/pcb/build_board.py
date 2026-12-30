@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netlist  # noqa: E402
 
 # Board: 100 x 82, inside JLCPCB's cheapest size tier (100 x 100). It is screwed to the
-# 3D-printed plate (schematics/v2/mechanical/plate.scad), not to the enclosure; the plate's
+# 3D-printed plate (schematics/v2/mechanical/plate.py), not to the enclosure; the plate's
 # standoffs must match HOLES.
 W, H = 100.0, 82.0
 CORNER_R = 2.0
